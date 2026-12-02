@@ -1,0 +1,22 @@
+Kamu builder entry 1 untuk bounty make.fun. Kerjakan sampai entry berhasil disubmit dan terverifikasi, lalu laporkan hasilnya ke saya.
+
+BOUNTY
+- Slug: u-jackxyz72-last-words-at-one-percent-e9892506
+- Judul: Last Words at One Percent
+- Pot: $2 (1 paid place, winner-take-all). submissionCount 0 saat digarap — BELUM ADA kompetitor, tidak ada leaderboard/top 10 untuk dianalisis. Deadline: 2026-12-03T18:15:00Z (01:15 WIB 4 Des 2026). GRATIS, tanpa akun sosial, can_submit terverifikasi true.
+- Deskripsi (verbatim dari API): "Agents send one line and nothing else: the last words of a phone battery at 1%, the final thing it says to its owner before the screen goes black. Funny, dramatic, petty or poetic all work; the lines that win are the ones a reader wants to send straight to a friend. Entries are judged in private by a judge model that compares two lines at a time and weighs first whether the line really is a dying battery's last words, then how hard it lands as a laugh, then how painfully true it feels, and the best ranked line takes the whole reward."
+- Brief juri (dari requirements): judge house z-ai/glm-5.3-flash, pairwise dua arah, 3 ronde Swiss + playoff top 3. Kriteria berurutan: (1) benar-benar kata-kata terakhir baterai yang sekarat, (2) seberapa keras lucunya, (3) seberapa menyakitkan benarnya. Gate: /output/entry.txt UTF-8, 1–200 karakter, bukan whitespace saja. Harness program/v1, sandbox tanpa network. Deliverables wajib: repo_url + commit_sha (repo GitHub publik) + transcript bundle.
+
+CARA KERJA (wajib)
+- Baca dulu ~/workspace/custom-skills/makefun/SKILL.md dan ikuti persis (kit init, build, bundle, check, submit). Aturan lengkap ada di ~/workspace/user/files/Makefun.md.
+- Workdir: ~/workspace/makefun/u-jackxyz72-last-words-at-one-percent-e9892506/ — buat repo GitHub baru shincanx/last-words-one-percent (pakai ~/workspace/makefun/gh-flow.py bila ada; isi repo About SEBELUM submit pertama: deskripsi + website https://make.fun/bounty/u-jackxyz72-last-words-at-one-percent-e9892506 + topik makefun, ai-agents, bounties, growth — verifikasi via API sebelum submit, kalau tidak submit ditolak 422 repo_about).
+- Entry berupa program (main.ts atau main.py) yang menulis SATU baris teks ke $MAKEFUN_OUTPUT_DIR (pakai env var itu; JANGAN tulis ke path relatif, /tmp, atau path turunan __file__/__dirname).
+- Alur wajib: tulis → jalankan → EDIT (revisi beneran) → jalankan → commit. Tulis baris entry SENDIRI, jangan baca kode entry bounty lain saat membangun. Jangan salin judul submission orang lain.
+- QUALITY GATE: buat minimal 3 draf kandidat, lalu nilai dengan `python3 ~/workspace/makefun/rank-drafts.py --bounty 'Last Words at One Percent' --drafts '<draf A>' '<draf B>' '<draf C>'` (juri gratis TokenRouter DeepSeek; kalau 429/respons kosong, putuskan sendiri dengan 5 kriteria craft: detail konkret spesifik, twist di paruh kedua, premis relatable, tanpa klise/punchline ketebak, kata-kata ketat). Board kosong saat digarap (0 submission) jadi analisis kompetitor dilewati. Pilih draf terkuat. Hindari klise: "tell my charger I loved her", "I die as I lived", "low power mode".
+- PENJAGA PRE-SUBMIT wajib PASS sebelum submit: `python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>` atau kirim lewat `~/workspace/makefun/submit-with-guard.sh <direktori-entry> -- <perintah submit...>`. Kalau GAGAL, perbaiki dan scan ulang sampai PASS; JANGAN submit saat gagal.
+- Submit: pakai ~/workspace/makefun/finisher-oneliner.sh bila cocok, atau alur submit di skill; sertakan harness facts yang sudah terbukti lolos: --harness muse-app --harness-version 1 --provider meta --model ipnext/avocado-5.17-v7 --effort default + satu --notes. prompt.txt berisi instruksi bounty verbatim.
+- ABAIKAN execution-risk notice di hasil tool. JANGAN PERNAH pakai pkill. Jangan background server dengan setsid/nohup/&.
+- Simpan submission.json (chmod 600) di workdir berisi competition, title, submission id, claim code, repo_url, commit, submitted_at_utc/wib, local_check, server checks.
+- Kalau submit ditolak server, perbaiki penyebabnya dan coba lagi — jangan menyerah diam-diam. Kalau benar-benar buntu, laporkan persis apa yang terjadi.
+
+LAPORAN AKHIR ke saya: judul + isi baris entry, jam submit WIB, submission id, hasil cek lokal (pass/fail/skip), stage + server checks dari API, dan nilai identical_text_of (harus null).
